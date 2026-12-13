@@ -22,9 +22,10 @@ Sistema multiagente de scouting de fútbol. Recibe una petición en lenguaje nat
 
 ### Decisiones fijadas
 
-- **Datos:** Eurocopa 2024 de StatsBomb Open Data, con `statsbombpy`. Alternativa si diera problemas: Mundial 2022.
+- **Datos:** La Liga 2015/16 completa (380 partidos) de StatsBomb Open Data, con `statsbombpy`. Es la única temporada completa de La Liga en los datos abiertos; las demás solo contienen partidos de Messi con el Barcelona (auditoría de cobertura en `notebooks/01_explore_statsbomb.ipynb`).
 - **Los agentes no leen eventos crudos.** Un script previo genera una tabla jugador-torneo con métricas por 90 y la guarda en `data/` (Parquet). Los agentes solo consultan esa tabla. Pandas calcula; el LLM decide qué calcular e interpreta.
-- **Umbral de minutos para un torneo corto:** unos 250-300 minutos, no 600-900. Las cifras tienen más ruido y el informe debe advertirlo.
+- **Umbral de minutos:** 600-900, el habitual para una temporada completa.
+- **Limitación:** temporada de hace 10 años; sirve para demostrar el sistema, no para recomendar fichajes actuales.
 - **xG:** se usa el de StatsBomb (`shot_statsbomb_xg`). No entrenamos un modelo propio.
 - **Dos agentes:** el **Analista** (bucle ReAct con herramientas) y el **Redactor** (informe con salida estructurada en Pydantic), orquestados con LangGraph.
 - **Tres herramientas:** `search_players`, `get_player_stats` y `compare_players`.
@@ -48,7 +49,7 @@ La teoría de cada módulo está en mi página «Curso agentes de scouting» en 
 ### Estado actual
 
 <!-- Actualízalo al cerrar cada sesión de trabajo -->
-- Módulo 0 terminado. Siguiente: módulo 1, carga de datos de StatsBomb (Eurocopa 2024)
+- Semana 1: módulo 0 terminado. Módulo 1: auditoría de cobertura hecha, elegida La Liga 2015/16. Siguiente: explorar un partido (tipos de evento, tiros, xG).
 
 ## Entorno y convenciones
 

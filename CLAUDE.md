@@ -48,7 +48,7 @@ La teoría de cada módulo está en mi página «Curso agentes de scouting» en 
 ### Estado actual
 
 <!-- Actualízalo al cerrar cada sesión de trabajo -->
-- Semana 1: estructura del proyecto creada. Siguiente paso: primera llamada a la API de OpenAI (práctica del módulo 0).
+- Módulo 0 terminado. Siguiente: módulo 1, carga de datos de StatsBomb (Eurocopa 2024)
 
 ## Entorno y convenciones
 
